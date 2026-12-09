@@ -1,0 +1,32 @@
+{
+	"name": "interagiveis",
+	"plugin-id": "Sprite",
+	"sid": 667840030254309,
+	"instanceVariables": [
+		{
+			"name": "width_inicial",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 681879323864481
+		},
+		{
+			"name": "height_inicial",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 315691391939145
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 364923675812222
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"sensor_clicavel"
+	]
+}

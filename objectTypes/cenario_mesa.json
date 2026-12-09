@@ -1,0 +1,51 @@
+{
+	"name": "cenario_mesa",
+	"plugin-id": "Sprite",
+	"sid": 403129441898144,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1677,
+						"height": 843,
+						"originX": 0.4418604651162791,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 718217,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.0011862396204033216,
+								0.9994036970781157,
+								0.0011862396204033216,
+								0.9994036970781157,
+								0.9988137603795967,
+								0,
+								0.9988137603795967
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 820985416303022,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

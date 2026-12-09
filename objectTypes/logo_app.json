@@ -1,0 +1,80 @@
+{
+	"name": "logo_app",
+	"plugin-id": "Sprite",
+	"sid": 898999203153282,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "app",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 468685801125203
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "xhxiaiein_effect_outline",
+			"name": "Outline"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6142500,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": "bravo"
+					},
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2929874,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": "rolirick"
+					},
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1484237,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": "poder ponto"
+					}
+				],
+				"sid": 871477382172199,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

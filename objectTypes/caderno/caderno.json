@@ -1,0 +1,82 @@
+{
+	"name": "caderno",
+	"plugin-id": "Sprite",
+	"sid": 637920914153031,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 181692391092460
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 670634085272823
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5825446,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 939746121866657,
+				"name": "abrindo",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 525,
+						"height": 350,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5609409,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "inp",
+								"x": 0.34476190476190477,
+								"y": 0.22285714285714286
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 967742512517547,
+				"name": "aberto",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

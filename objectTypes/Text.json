@@ -1,0 +1,17 @@
+{
+	"name": "Text",
+	"plugin-id": "Text",
+	"sid": 719139429778666,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "tag",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 905100851947666
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

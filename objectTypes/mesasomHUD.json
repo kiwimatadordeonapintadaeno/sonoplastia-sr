@@ -1,0 +1,91 @@
+{
+	"name": "mesasomHUD",
+	"plugin-id": "Sprite",
+	"sid": 793408521419883,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "minimo_y",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 304910938156597
+		},
+		{
+			"name": "maximo_y",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 639822699846935
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 180,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2687709,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.14,
+								"y": 0.8166666666666667
+							},
+							{
+								"name": "Image Point 2",
+								"x": 0.188,
+								"y": 0.8333333333333334
+							},
+							{
+								"name": "Image Point 3",
+								"x": 0.236,
+								"y": 0.8333333333333334
+							},
+							{
+								"name": "Image Point 4",
+								"x": 0.292,
+								"y": 0.8333333333333334
+							},
+							{
+								"name": "Image Point 5",
+								"x": 0.372,
+								"y": 0.8277777777777777
+							},
+							{
+								"name": "Image Point 6",
+								"x": 0.476,
+								"y": 0.8388888888888889
+							},
+							{
+								"name": "Image Point 7",
+								"x": 0.564,
+								"y": 0.8333333333333334
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 729166188280213,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,2351 @@
+{
+	"name": "ev-jogo",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "jogo_pausado",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 456834533080982
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 151526960470047
+				}
+			],
+			"actions": [
+				{
+					"id": "set-layer-scroll",
+					"objectClass": "System",
+					"sid": 319088717220288,
+					"parameters": {
+						"layer": "\"jogo\"",
+						"scroll-x": "LayoutWidth/2",
+						"scroll-y": "LayoutHeight/2"
+					}
+				},
+				{
+					"id": "request-project-file",
+					"objectClass": "AJAX",
+					"sid": 111420118475241,
+					"parameters": {
+						"tag": "\"array telas\"",
+						"file": "arr_telas.json"
+					}
+				}
+			],
+			"sid": 261610530398048
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 355792802723090,
+					"parameters": {
+						"tag": "\"array telas\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "load",
+					"objectClass": "array_cenarios",
+					"sid": 483029063853508,
+					"parameters": {
+						"json": "AJAX.LastData"
+					}
+				}
+			],
+			"sid": 520690735891837
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "pause",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 365363017339279,
+							"parameters": {
+								"object": "botao_pausar",
+								"type": "start"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 638774650095140,
+							"parameters": {
+								"variable": "jogo_pausado",
+								"value": "1 - jogo_pausado"
+							}
+						}
+					],
+					"sid": 362742134878785
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 508997354769639
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "botao_pausar",
+							"sid": 429980384282856,
+							"parameters": {
+								"frame-number": "jogo_pausado"
+							}
+						}
+					],
+					"sid": 191803840450941
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 518283131032008,
+							"parameters": {
+								"variable": "jogo_pausado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "layer pause e time scale = 0"
+						},
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 768078874393672,
+							"parameters": {
+								"time-scale": "0"
+							}
+						}
+					],
+					"sid": 163857165246472
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 745402629111325,
+							"parameters": {
+								"variable": "jogo_pausado",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 502056316121690,
+							"parameters": {
+								"time-scale": "1"
+							}
+						}
+					],
+					"sid": 460194335693167
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 866311145821153,
+							"parameters": {
+								"object": "txt_opcaopause",
+								"type": "start"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 337824702455599,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-text",
+									"objectClass": "txt_opcaopause",
+									"sid": 839620962737833,
+									"parameters": {
+										"text-to-compare": "\"continuar\"",
+										"case-sensitivity": "ignore-case"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 438281902833025,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 360134480214823
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-text",
+									"objectClass": "txt_opcaopause",
+									"sid": 428359281352481,
+									"parameters": {
+										"text-to-compare": "\"sair pro menu\"",
+										"case-sensitivity": "ignore-case"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 757759000108575
+						}
+					]
+				}
+			],
+			"sid": 169785185255059
+		},
+		{
+			"eventType": "variable",
+			"name": "index_cenario_X",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 312404684583770
+		},
+		{
+			"eventType": "variable",
+			"name": "index_cenarios_Y",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 644695540537918
+		},
+		{
+			"eventType": "variable",
+			"name": "cenario",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 486812136819166
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "cenarios",
+			"description": "e botoes de lado",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "cenarios y = 0",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "lerp_cenario",
+							"type": "number",
+							"initialValue": "0.25",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 754675760270537
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 641585133332173,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"principal\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-scroll",
+									"objectClass": "System",
+									"sid": 353546760426297,
+									"parameters": {
+										"layer": "\"jogo\"",
+										"scroll-x": "lerp(LayerScrollX(\"jogo\"), LayoutWidth/2, lerp_cenario)",
+										"scroll-y": "LayerScrollY(\"jogo\")"
+									}
+								}
+							],
+							"sid": 858653137894382
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 856651330193484,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"pc\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-scroll",
+									"objectClass": "System",
+									"sid": 108557028681454,
+									"parameters": {
+										"layer": "\"jogo\"",
+										"scroll-x": "lerp(LayerScrollX(\"jogo\"), ViewportWidth(\"jogo\")/2, lerp_cenario)",
+										"scroll-y": "LayerScrollY(\"jogo\")"
+									}
+								}
+							],
+							"sid": 665791686218482
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 705078801797575,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"pilhas\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-scroll",
+									"objectClass": "System",
+									"sid": 374874329088143,
+									"parameters": {
+										"layer": "\"jogo\"",
+										"scroll-x": "lerp(LayerScrollX(\"jogo\"), LayoutWidth - ViewportWidth(\"jogo\")/2, lerp_cenario)",
+										"scroll-y": "LayerScrollY(\"jogo\")"
+									}
+								}
+							],
+							"sid": 385734135191590
+						}
+					],
+					"sid": 221773109105197
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "cenarios y = 1",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 162014218403318,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"mesa\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 258910996212340,
+									"parameters": {
+										"layer": "\"tela mesa\"",
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 259120547665720,
+									"parameters": {
+										"layer": "\"tela mesa\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 815723147318401
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 148993301512564
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 807172015501523,
+									"parameters": {
+										"layer": "\"tela mesa\"",
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 331368511834252,
+									"parameters": {
+										"layer": "\"tela mesa\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 599310318084251
+						}
+					],
+					"sid": 309124709565120
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "botoes de lado",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "lerp_tela",
+							"type": "number",
+							"initialValue": "0.25",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 880301711197783
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-touched-object",
+									"objectClass": "Touch",
+									"sid": 903790559686027,
+									"parameters": {
+										"object": "botao_esq",
+										"type": "start"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "subtract-from-eventvar",
+									"objectClass": "System",
+									"sid": 920801221957483,
+									"parameters": {
+										"variable": "index_cenario_X",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 382356722823931
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-touched-object",
+									"objectClass": "Touch",
+									"sid": 789243506941539,
+									"parameters": {
+										"object": "botao_dir",
+										"type": "start"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 821052429067984,
+									"parameters": {
+										"variable": "index_cenario_X",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 165137143466997
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 374959524824959,
+									"parameters": {
+										"interval-seconds": "0.05"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 169970196737930,
+									"parameters": {
+										"variable": "cenario",
+										"value": "array_cenarios.At(index_cenario_X, index_cenarios_Y)"
+									}
+								}
+							],
+							"sid": 424821064986035
+						}
+					],
+					"sid": 703865398849190
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 371440195922031,
+							"parameters": {
+								"object": "botao_voltar",
+								"type": "start"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 651020919142314,
+							"parameters": {
+								"variable": "index_cenarios_Y",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 585101196200390
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 791419754519765
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 491511922795561,
+							"parameters": {
+								"variable": "index_cenario_X",
+								"value": "clamp(index_cenario_X, 0, array_cenarios.Width - 1)"
+							}
+						}
+					],
+					"sid": 565366290791282
+				}
+			],
+			"sid": 518025778425870
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "mesa som",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 386064340599735
+						}
+					],
+					"actions": [
+						{
+							"id": "request-project-file",
+							"objectClass": "AJAX",
+							"sid": 350398585450626,
+							"parameters": {
+								"tag": "\"array botoes volume\"",
+								"file": "arr_botoes de volume.json"
+							}
+						}
+					],
+					"sid": 848151768540149
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-completed",
+							"objectClass": "AJAX",
+							"sid": 913743545639642,
+							"parameters": {
+								"tag": "\"array botoes volume\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 276948598060283,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "load",
+									"objectClass": "array_botoesvolume",
+									"sid": 430618058576650,
+									"parameters": {
+										"json": "AJAX.LastData"
+									}
+								}
+							],
+							"sid": 177874248832914
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 701601015992459,
+									"parameters": {
+										"name": "\"i\"",
+										"start-index": "1",
+										"end-index": "array_botoesvolume.Width"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 583013624831947,
+									"parameters": {
+										"object-to-create": "botao_volumesom",
+										"layer": "\"tela mesa\"",
+										"x": "mesasomHUD.ImagePointX(loopindex)",
+										"y": "mesasomHUD.ImagePointY(loopindex)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "botao_volumesom",
+									"sid": 851954059163942,
+									"parameters": {
+										"instance-variable": "nome",
+										"value": "array_botoesvolume.At(loopindex)"
+									}
+								}
+							],
+							"sid": 996742893053304
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 721418937996858
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "botao_volumesom",
+							"sid": 405855556643597,
+							"parameters": {
+								"y": "clamp(Self.Y, mesasomHUD.minimo_y, mesasomHUD.maximo_y)"
+							}
+						}
+					],
+					"sid": 817310191762344
+				}
+			],
+			"sid": 856068505902267
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "interacoes",
+			"description": "IMPORTANTE",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "familia de interagiveis",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "divisor_size_inicial",
+							"type": "number",
+							"initialValue": "1.15",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 890330131915498
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "interagiveis",
+									"sid": 111839849732166
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "interagiveis",
+									"sid": 146663433107905,
+									"parameters": {
+										"instance-variable": "width_inicial",
+										"value": "Self.Width"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "interagiveis",
+									"sid": 114976600657786,
+									"parameters": {
+										"instance-variable": "height_inicial",
+										"value": "Self.Height"
+									}
+								}
+							],
+							"sid": 810115414432724
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-touched-object",
+									"objectClass": "Touch",
+									"sid": 975435267860522,
+									"parameters": {
+										"object": "interagiveis",
+										"type": "start"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-size",
+									"objectClass": "interagiveis",
+									"sid": 180266927763121,
+									"parameters": {
+										"width": "Self.width_inicial / divisor_size_inicial",
+										"height": "Self.height_inicial / divisor_size_inicial"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "interagiveis",
+									"sid": 931696540840309,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "Self.width_inicial",
+										"end-y": "Self.height_inicial",
+										"time": "0.25",
+										"ease": "easeoutelastic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 910846929729765
+						}
+					],
+					"sid": 574028500898328
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 182498126304832,
+							"parameters": {
+								"object": "sensor_clicavel",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sensor_clicavel",
+							"sid": 369560446166423,
+							"parameters": {
+								"instance-variable": "tag",
+								"comparison": 0,
+								"value": "\"mesa\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 438700261748795,
+							"parameters": {
+								"variable": "index_cenarios_Y",
+								"comparison": 2,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 630892025179600,
+							"parameters": {
+								"variable": "index_cenarios_Y",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 133066358970874,
+							"parameters": {
+								"variable": "index_cenario_X",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 510785534887759
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 454469798517203,
+							"parameters": {
+								"object": "sensor_clicavel",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sensor_clicavel",
+							"sid": 228534250765664,
+							"parameters": {
+								"instance-variable": "tag",
+								"comparison": 0,
+								"value": "\"pc\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 734562897206279,
+							"parameters": {
+								"variable": "index_cenarios_Y",
+								"comparison": 2,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 942693542294500,
+							"parameters": {
+								"variable": "index_cenarios_Y",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 626776867833337,
+							"parameters": {
+								"variable": "index_cenario_X",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 854269462334902
+				}
+			],
+			"sid": 471868818585302
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "TODAS AS VISIBILIDADES DE LAYERS",
+			"description": "e interagiveis ou nao interagiveis",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "visibilidade layers monitor",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "visibilidade layer aplicativos pc",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 178437979891370,
+											"parameters": {
+												"variable": "monitor_tela",
+												"comparison": 0,
+												"value": "\"area de trabalho\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 278119932910349,
+											"parameters": {
+												"layer": "\"aplicativos pc\"",
+												"visibility": "visible"
+											}
+										}
+									],
+									"sid": 371675993430100,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 847339038492206,
+													"parameters": {
+														"variable": "jogo_pausado",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-layer-interactive",
+													"objectClass": "System",
+													"sid": 703686011606764,
+													"parameters": {
+														"layer": "\"aplicativos pc\"",
+														"interactive": true
+													}
+												}
+											],
+											"sid": 918440639602331
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 145995237364114
+										}
+									],
+									"actions": [
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 800108277818545,
+											"parameters": {
+												"layer": "\"aplicativos pc\"",
+												"visibility": "invisible"
+											}
+										},
+										{
+											"id": "set-layer-interactive",
+											"objectClass": "System",
+											"sid": 676406232419321,
+											"parameters": {
+												"layer": "\"aplicativos pc\"",
+												"interactive": false
+											}
+										}
+									],
+									"sid": 793476576422246
+								}
+							],
+							"sid": 780475696954688
+						}
+					],
+					"sid": 544794505351501
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "visibilidade layer pause",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 306628860726706,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 743566685760556,
+									"parameters": {
+										"layer": "\"PAUSE\"",
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 108009864445013,
+									"parameters": {
+										"layer": "\"PAUSE\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 358887345174188
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 835678868670855,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "1"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 633517039971306,
+									"parameters": {
+										"layer": "\"PAUSE\"",
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 692004207985358,
+									"parameters": {
+										"layer": "\"PAUSE\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 617125624159031
+						}
+					],
+					"sid": 833314819272383
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "visibilidade layer jogo",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 364279586092512,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 293734425676703,
+									"parameters": {
+										"variable": "index_cenarios_Y",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 688452339275537,
+									"parameters": {
+										"layer": "\"jogo\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 236968537194567
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 895653054467847,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 594695544336285,
+									"parameters": {
+										"variable": "index_cenarios_Y",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 445689601087720,
+									"parameters": {
+										"layer": "\"jogo\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 371538057534404,
+							"isOrBlock": true
+						}
+					],
+					"sid": 921370299546461
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "visibilidade layer tela mesa",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 463458408480811,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"mesa\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 710070164207325,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 457827977992339,
+									"parameters": {
+										"layer": "\"tela mesa\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 970405640433108
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 390373229543473,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 871681129898387,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"mesa\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 990062475893188,
+									"parameters": {
+										"layer": "\"tela mesa\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 130016114365339,
+							"isOrBlock": true
+						}
+					],
+					"sid": 380192206948940
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "visibilidade layer tela monitor",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 646711569556594,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"monitor\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 188487754801776,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 155719441384141,
+									"parameters": {
+										"layer": "\"tela monitor\"",
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 962123992875097,
+									"parameters": {
+										"layer": "\"tela monitor\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 830738061746303
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 994974679374571,
+									"parameters": {
+										"variable": "cenario",
+										"comparison": 0,
+										"value": "\"monitor\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 527660234372325,
+									"parameters": {
+										"layer": "\"tela monitor\"",
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 544652413726870,
+									"parameters": {
+										"layer": "\"tela monitor\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 479456173953557
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 856686342569893,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 496582911542133,
+									"parameters": {
+										"layer": "\"tela monitor\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 139721812542969
+						}
+					],
+					"sid": 994529392247067
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "visibilidade layer botao voltar",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 344929634176463,
+									"parameters": {
+										"variable": "index_cenarios_Y",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 540026560327797,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 204777375045158,
+									"parameters": {
+										"layer": "\"botao voltar\"",
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 460849821696400,
+									"parameters": {
+										"layer": "\"botao voltar\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 596555082622002
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 383123535645051,
+									"parameters": {
+										"variable": "index_cenarios_Y",
+										"comparison": 0,
+										"value": "1"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 734562328154313,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 255386996236272,
+									"parameters": {
+										"layer": "\"botao voltar\"",
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 814747668823401,
+									"parameters": {
+										"layer": "\"botao voltar\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 879008923368228,
+							"isOrBlock": true
+						}
+					],
+					"sid": 482917692914063
+				},
+				{
+					"eventType": "variable",
+					"name": "lerp_opacidade",
+					"type": "number",
+					"initialValue": "0.5",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 487949527351278
+				},
+				{
+					"eventType": "variable",
+					"name": "opacidade_maxima",
+					"type": "number",
+					"initialValue": "45",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 831290705241560
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "visibilidade layer botoes lado",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 945017529102882,
+									"parameters": {
+										"variable": "index_cenarios_Y",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 357575359206986,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 334206497498370,
+									"parameters": {
+										"layer": "\"botoes lado\"",
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 884683652743903,
+									"parameters": {
+										"layer": "\"botoes lado\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 383993749072490
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 978399476685987,
+									"parameters": {
+										"variable": "index_cenarios_Y",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 554517579598934,
+									"parameters": {
+										"variable": "jogo_pausado",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 758780646291878,
+									"parameters": {
+										"layer": "\"botoes lado\"",
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 349105071758533,
+									"parameters": {
+										"layer": "\"botoes lado\"",
+										"interactive": false
+									}
+								}
+							],
+							"sid": 373939838726110,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "comment",
+							"text": "borda esquerda"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 331678787627603,
+									"parameters": {
+										"variable": "index_cenario_X",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "botao_esq",
+									"sid": 190619645887301,
+									"parameters": {
+										"opacity": "lerp(Self.Opacity, 0, lerp_opacidade)"
+									}
+								}
+							],
+							"sid": 122001815553580
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 721812421389417
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "botao_esq",
+									"sid": 210855996592083,
+									"parameters": {
+										"opacity": "lerp(Self.Opacity, opacidade_maxima, lerp_opacidade)"
+									}
+								}
+							],
+							"sid": 365280633599465
+						},
+						{
+							"eventType": "comment",
+							"text": "borda direita"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 635816922134127,
+									"parameters": {
+										"variable": "index_cenario_X",
+										"comparison": 0,
+										"value": "array_cenarios.Width - 1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "botao_dir",
+									"sid": 932281154781325,
+									"parameters": {
+										"opacity": "lerp(Self.Opacity, 0, lerp_opacidade)"
+									}
+								}
+							],
+							"sid": 118010782967773
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 563605615604307
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "botao_dir",
+									"sid": 148797861472130,
+									"parameters": {
+										"opacity": "lerp(Self.Opacity, opacidade_maxima, lerp_opacidade)"
+									}
+								}
+							],
+							"sid": 482717146100782
+						}
+					],
+					"sid": 564952490553688
+				}
+			],
+			"sid": 466243679512891
+		},
+		{
+			"eventType": "variable",
+			"name": "monitor_tela",
+			"type": "string",
+			"initialValue": "area de trabalho",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 304141028503458
+		},
+		{
+			"eventType": "variable",
+			"name": "bravoestado",
+			"type": "string",
+			"initialValue": "principal",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 621345232115777
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "monitor",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 321657654184726
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "tela_pc",
+							"sid": 576508922129878,
+							"parameters": {
+								"animation": "controlador_pc.app & \"-\" & controlador_pc.estado",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 926900209595628
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "bravo",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-touched-object",
+									"objectClass": "Touch",
+									"sid": 733954509508503,
+									"parameters": {
+										"object": "sensor_clicavel",
+										"type": "start"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sensor_clicavel",
+									"sid": 817963337753378,
+									"parameters": {
+										"instance-variable": "tag",
+										"comparison": 0,
+										"value": "\"y2 beta\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 334250749345052,
+									"parameters": {
+										"variable": "bravoestado",
+										"value": "\"y2beta\""
+									}
+								}
+							],
+							"sid": 238157885789808,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Text",
+									"sid": 638963850858672,
+									"parameters": {
+										"instance-variable": "tag",
+										"comparison": 0,
+										"value": "\"bravoestado\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Text",
+									"sid": 876288570991788,
+									"parameters": {
+										"text": "controlador_pc.app & \"-\" & controlador_pc.estado"
+									}
+								}
+							],
+							"sid": 295337743631706
+						}
+					],
+					"sid": 980532333031879
+				},
+				{
+					"eventType": "variable",
+					"name": "distancia_x",
+					"type": "number",
+					"initialValue": "170",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 356169623057636
+				},
+				{
+					"eventType": "variable",
+					"name": "tamanho_apps",
+					"type": "number",
+					"initialValue": "120",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 621538867450653
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 270692827316269
+						}
+					],
+					"actions": [],
+					"sid": 220650423995180,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 777997427689228,
+									"parameters": {
+										"name": "\"i\"",
+										"start-index": "1",
+										"end-index": "logo_app.AnimationFrameCount"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 631590436632377,
+									"parameters": {
+										"object-to-create": "logo_app",
+										"layer": "\"aplicativos pc\"",
+										"x": "(tela_pc.X - (((logo_app.AnimationFrameCount - 1) * distancia_x) / 2)) + ((loopindex(\"i\") - 1) * distancia_x)",
+										"y": "tela_pc.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "logo_app",
+									"sid": 639024213608904,
+									"parameters": {
+										"width": "tamanho_apps",
+										"height": "tamanho_apps"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "logo_app",
+									"sid": 843914126990776,
+									"parameters": {
+										"frame-number": "loopindex(\"i\") - 1"
+									}
+								}
+							],
+							"sid": 524825175199334,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 245295112518892,
+							"parameters": {
+								"object": "logo_app",
+								"type": "start"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 911764954924113,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "logo_app",
+									"sid": 153237891507328,
+									"parameters": {
+										"comparison": 0,
+										"number": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "controlador_pc",
+									"sid": 666238447117287,
+									"parameters": {
+										"instance-variable": "app",
+										"value": "\"bravo\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "controlador_pc",
+									"sid": 313547651750283,
+									"parameters": {
+										"instance-variable": "estado",
+										"value": "\"principal\"\n"
+									}
+								}
+							],
+							"sid": 666123419782461
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "logo_app",
+									"sid": 690440037921728,
+									"parameters": {
+										"comparison": 0,
+										"number": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "controlador_pc",
+									"sid": 948526871995286,
+									"parameters": {
+										"instance-variable": "app",
+										"value": "\"rolirick\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "controlador_pc",
+									"sid": 355689126776566,
+									"parameters": {
+										"instance-variable": "estado",
+										"value": "\"principal\"\n"
+									}
+								}
+							],
+							"sid": 126028594148828
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "logo_app",
+									"sid": 647673831999535,
+									"parameters": {
+										"comparison": 0,
+										"number": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 683669913089337
+						}
+					]
+				}
+			],
+			"sid": 209748926762874
+		},
+		{
+			"eventType": "variable",
+			"name": "caderno_ativo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 280008467123086
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "caderno",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "dis_y",
+					"type": "number",
+					"initialValue": "45",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 970716648801746
+				},
+				{
+					"eventType": "variable",
+					"name": "lerp_caderno",
+					"type": "number",
+					"initialValue": "0.2",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 447340805735175
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "caderno",
+							"sid": 702885852647335
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "caderno",
+							"sid": 424259217203945,
+							"parameters": {
+								"y": "LayoutHeight + (Self.Height * 1.35)"
+							}
+						}
+					],
+					"sid": 857692822882148,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 560225437508589,
+									"parameters": {
+										"name": "\"i\"",
+										"start-index": "0",
+										"end-index": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 523508964065994,
+									"parameters": {
+										"object-to-create": "inp_caderno",
+										"layer": "\"fundo\"",
+										"x": "caderno.ImagePointX(1)",
+										"y": "caderno.ImagePointY(1) + (dis_y * loopindex(\"i\"))",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "add-child",
+									"objectClass": "caderno",
+									"sid": 754621428986506,
+									"parameters": {
+										"child": "inp_caderno",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-w": false,
+										"transform-h": false,
+										"transform-a": false,
+										"transform-o": false,
+										"transform-z-elevation": false,
+										"transform-visibility": true,
+										"destroy-with-parent": true
+									}
+								}
+							],
+							"sid": 225257937962032
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 111326704832199,
+							"parameters": {
+								"variable": "caderno_ativo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "caderno",
+							"sid": 873792079367985,
+							"parameters": {
+								"y": "lerp(Self.Y, LayoutHeight/2 + 120, lerp_caderno)"
+							}
+						}
+					],
+					"sid": 275843978429535
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 437641375734569,
+							"parameters": {
+								"variable": "caderno_ativo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 593504235039531,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 806218868611441
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "caderno",
+									"sid": 124434283180213,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "LayoutHeight + (Self.Height * 1.35)",
+										"time": "0.15",
+										"ease": "easeinexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 825107221053288
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 670791371777574,
+							"parameters": {
+								"variable": "index_cenarios_Y",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 597442180601800,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Keyboard",
+									"sid": 229611266298241,
+									"parameters": {
+										"key": 70
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 722666741278905,
+									"parameters": {
+										"variable": "caderno_ativo",
+										"value": "1 - caderno_ativo"
+									}
+								}
+							],
+							"sid": 132486064240846
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 903529888406002
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 296350042895669,
+							"parameters": {
+								"variable": "caderno_ativo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "caderno",
+							"sid": 978045284425158,
+							"parameters": {
+								"y": "LayoutHeight + (Self.Height * 1.35)"
+							}
+						}
+					],
+					"sid": 202673164941300
+				}
+			],
+			"sid": 818864875738747
+		}
+	],
+	"sid": 237435129815612
+}
