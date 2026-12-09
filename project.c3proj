@@ -154,13 +154,15 @@
 	},
 	"layouts": {
 		"items": [
+			"menu",
 			"jogo"
 		],
 		"subfolders": []
 	},
 	"eventSheets": {
 		"items": [
-			"ev-jogo"
+			"ev-jogo",
+			"ev-menu"
 		],
 		"subfolders": []
 	},
@@ -338,5 +340,5 @@
 	},
 	"viewportWidth": 854,
 	"viewportHeight": 480,
-	"firstLayout": null
+	"firstLayout": "menu"
 }
