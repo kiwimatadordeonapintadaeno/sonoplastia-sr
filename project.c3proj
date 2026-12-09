@@ -113,7 +113,8 @@
 			"fundo_atrasdomonitor",
 			"cenario_pc",
 			"cenario_pilhas",
-			"controlador_pc"
+			"controlador_pc",
+			"txt_jogar"
 		],
 		"subfolders": [
 			{
